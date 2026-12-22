@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="uz" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sarfxarajat — Shaxsiy moliya nazorati</title>
+  <meta name="description" content="Internetga bog'liq bo'lmagan shaxsiy daromad va xarajat nazorati ilovasi" />
+
+  <!-- PWA & Mobile App Meta -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" id="themeColorMeta" content="#2563eb" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sarfxarajat" />
+
+  <!-- Optional Google Fonts (gracefully falls back offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Local compiled Tailwind CSS (100% offline-ready) -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+
+    <!-- 1. Header -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 sm:mb-8">
+      <!-- Brand -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/25 shrink-0">
+            <!-- Wallet SVG Icon -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">Sarfxarajat</h1>
+            <div class="flex items-center gap-2">
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Shaxsiy moliya nazorati</p>
+              <span id="offlineBadge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300">Oflayn</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Install Button -->
+        <button id="installAppBtnMobile" type="button" title="Ilovani o'rnatish"
+          class="hidden md:hidden items-center gap-1.5 px-3 py-2 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition active:scale-95 shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          O'rnatish
+        </button>
+      </div>
+
+      <!-- Controls: Install + Month Selector + Dark Mode -->
+      <div class="flex items-center justify-between sm:justify-end gap-3">
+        <!-- Desktop Install Button -->
+        <button id="installAppBtn" type="button" title="Telefon yoki noutbukka o'rnatish"
+          class="hidden items-center gap-2 px-4 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-lg shadow-blue-500/20 transition active:scale-95 shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          Ilovani o'rnatish
+        </button>
+
+        <!-- Month Selector -->
+        <div class="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-1 shadow-soft dark:shadow-soft-dark">
+          <button id="prevMonthBtn" type="button" title="Oldingi oy" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition active:scale-95">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+          <span id="currentMonthLabel" class="px-3 sm:px-4 text-sm sm:text-base font-semibold min-w-[130px] sm:min-w-[150px] text-center select-none">
+            Dekabr 2026
+          </span>
+          <button id="nextMonthBtn" type="button" title="Keyingi oy" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition active:scale-95">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Dark/Light Mode Toggle -->
+        <button id="themeToggleBtn" type="button" title="Mavzuni almashtirish" class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-soft dark:shadow-soft-dark transition active:scale-95">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Summary Dashboard Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 mb-6 sm:mb-8">
+      <!-- Income Card -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-soft dark:shadow-soft-dark transition hover:-translate-y-0.5">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-medium text-slate-500 dark:text-slate-400">Jami Daromad</span>
+          <div class="w-10 h-10 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+            </svg>
+          </div>
+        </div>
+        <div id="totalIncomeEl" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 tracking-tight truncate">
+          0 so'm
+        </div>
+        <p id="incomeCountEl" class="text-xs text-slate-400 dark:text-slate-500 mt-1.5">0 ta kirim</p>
+      </div>
+
+      <!-- Expense Card -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-soft dark:shadow-soft-dark transition hover:-translate-y-0.5">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-medium text-slate-500 dark:text-slate-400">Jami Xarajat</span>
+          <div class="w-10 h-10 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 4.5l-15 15m0 0h11.25m-11.25 0V8.25" />
+            </svg>
+          </div>
+        </div>
+        <div id="totalExpenseEl" class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 tracking-tight truncate">
+          0 so'm
+        </div>
+        <p id="expenseCountEl" class="text-xs text-slate-400 dark:text-slate-500 mt-1.5">0 ta chiqim</p>
+      </div>
+
+      <!-- Balance Card -->
+      <div class="bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-3xl p-5 sm:p-6 shadow-lg shadow-blue-500/20 transition hover:-translate-y-0.5">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-medium text-blue-100">Oylik Balans</span>
+          <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+        <div id="balanceEl" class="text-2xl sm:text-3xl font-extrabold tracking-tight truncate">
+          0 so'm
+        </div>
+        <p id="balanceHintEl" class="text-xs text-blue-100/90 mt-1.5">Daromad − Xarajat</p>
+      </div>
+    </section>
+
+    <!-- Main Grid: Left (Form + Budget) / Right (Analytics + History) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left Column -->
+      <div class="lg:col-span-4 space-y-6">
+
+        <!-- 3. Add / Edit Transaction Form -->
+        <div id="formCard" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-soft dark:shadow-soft-dark">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="formHeading" class="text-base sm:text-lg font-bold">Yangi yozuv qo'shish</h2>
+            <button id="cancelEditBtn" type="button" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">
+              Bekor qilish
+            </button>
+          </div>
+
+          <form id="transactionForm" class="space-y-4">
+            <!-- Type Toggle -->
+            <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl">
+              <button type="button" id="typeExpenseBtn" class="py-2.5 px-3 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-sm">
+                <span>−</span> Xarajat
+              </button>
+              <button type="button" id="typeIncomeBtn" class="py-2.5 px-3 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+                <span>+</span> Daromad
+              </button>
+            </div>
+
+            <!-- Amount -->
+            <div>
+              <label for="amountInput" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Summa (so'm)</label>
+              <input id="amountInput" type="number" inputmode="decimal" min="1" step="any" required placeholder="Masalan: 50000"
+                class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+            </div>
+
+            <!-- Category -->
+            <div>
+              <label for="categorySelect" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Kategoriya</label>
+              <select id="categorySelect" required
+                class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+              </select>
+            </div>
+
+            <!-- Date -->
+            <div>
+              <label for="dateInput" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Sana</label>
+              <input id="dateInput" type="date" required
+                class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+            </div>
+
+            <!-- Note -->
+            <div>
+              <label for="noteInput" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Izoh (ixtiyoriy)</label>
+              <input id="noteInput" type="text" maxlength="80" placeholder="Masalan: Korzinka xarid"
+                class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" id="submitBtn"
+              class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-bold shadow-lg shadow-blue-500/25 transition flex items-center justify-center gap-2">
+              <svg id="submitIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              <span id="submitBtnText">Qo'shish</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- 4b. Monthly Budget Limit Tracker -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-soft dark:shadow-soft-dark">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-bold">Oylik xarajat limiti</h2>
+            <button id="editBudgetBtn" type="button" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              O'zgartirish
+            </button>
+          </div>
+
+          <div id="budgetDisplay">
+            <div class="flex items-end justify-between gap-2 mb-2">
+              <div>
+                <p id="budgetUsedText" class="text-sm font-bold text-slate-900 dark:text-white">0 so'm</p>
+                <p id="budgetLimitText" class="text-xs text-slate-500 dark:text-slate-400">Limit belgilanmagan</p>
+              </div>
+              <span id="budgetPercentBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                0%
+              </span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div id="budgetProgressBar" class="h-full bg-blue-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p id="budgetWarningText" class="text-xs mt-2.5 font-medium hidden"></p>
+          </div>
+
+          <form id="budgetForm" class="hidden space-y-2.5 mt-2">
+            <input id="budgetInput" type="number" inputmode="decimal" min="0" step="any" placeholder="Masalan: 3000000"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Saqlash</button>
+              <button type="button" id="cancelBudgetBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition">Bekor</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 6. Data Portability Panel -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-soft dark:shadow-soft-dark">
+          <h2 class="text-base font-bold mb-3">Ma'lumotlar boshqaruvi</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 leading-relaxed">
+            Barcha ma'lumotlar qurilmangizda xavfsiz saqlanadi. Excel yoki Google Sheets uchun eksport qiling, telefon va noutbuk o'rtasida JSON zaxira bilan ko'chiring.
+          </p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="exportCsvBtn" type="button" class="py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              CSV eksport
+            </button>
+            <button id="exportJsonBtn" type="button" class="py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-500/15 dark:hover:bg-blue-500/25 text-blue-700 dark:text-blue-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+              </svg>
+              Zaxira (JSON)
+            </button>
+            <label class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+              </svg>
+              Tiklash (JSON)
+              <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="clearAllBtn" type="button" class="py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/15 dark:hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+              </svg>
+              Tozalash
+            </button>
+          </div>
+          <button id="showInstallGuideBtn" type="button" class="mt-3 w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+            </svg>
+            Telefon / noutbukka o'rnatish yo'riqnomasi
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- 4a. Analytics Section (Category Breakdown) -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-soft dark:shadow-soft-dark">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+            <h2 class="text-base sm:text-lg font-bold">Kategoriyalar bo'yicha tahlil</h2>
+            <span class="text-xs font-semibold text-slate-400 dark:text-slate-500">Tanlangan oy xarajatlari</span>
+          </div>
+
+          <div id="analyticsContainer" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <!-- SVG Donut Chart -->
+            <div class="md:col-span-5 flex flex-col items-center justify-center">
+              <div class="relative w-44 h-44 sm:w-48 sm:h-48">
+                <svg id="donutChart" viewBox="0 0 180 180" class="w-full h-full -rotate-90"></svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-4">
+                  <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Xarajat</span>
+                  <span id="donutTotalEl" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight mt-0.5">0 so'm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Horizontal Breakdown Bars -->
+            <div id="categoryBarsEl" class="md:col-span-7 space-y-3 max-h-[260px] overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Transactions History List -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-soft dark:shadow-soft-dark">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <h2 class="text-base sm:text-lg font-bold">Amaliyotlar tarixi</h2>
+            <span id="filteredCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 w-fit">
+              0 ta yozuv
+            </span>
+          </div>
+
+          <!-- Search & Filters -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-5">
+            <div class="sm:col-span-5 relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+              <input id="searchInput" type="text" placeholder="Izoh yoki kategoriya..."
+                class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
+            </div>
+            <div class="sm:col-span-3">
+              <select id="filterTypeSelect"
+                class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                <option value="all">Hammasi</option>
+                <option value="expense">Xarajat</option>
+                <option value="income">Daromad</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <select id="filterCategorySelect"
+                class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                <option value="all">Barcha kategoriyalar</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- List Container -->
+          <div id="transactionsListEl" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-10 pb-4 text-center text-xs text-slate-400 dark:text-slate-500">
+      <span class="font-semibold text-slate-600 dark:text-slate-400">Sarfxarajat</span> — Internetga bog'liq bo'lmagan bepul shaxsiy moliya ilovasi (PWA).
+    </footer>
+  </div>
+
+  <!-- Confirmation Modal (Clear All) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 max-w-sm w-full shadow-2xl animate-fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1.5">Barcha ma'lumotlarni tozalaysizmi?</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">
+        Ushbu amal barcha kiritilgan xarajat, daromad va limitlarni butunlay o'chirib yuboradi. Avval JSON zaxira olib qo'yishni tavsiya qilamiz.
+      </p>
+      <div class="flex gap-3">
+        <button id="cancelClearBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition">
+          Bekor qilish
+        </button>
+        <button id="confirmClearBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition">
+          Ha, tozalash
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install Guide Modal -->
+  <div id="installGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 max-w-md w-full shadow-2xl animate-fade-in">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Ilova sifatida o'rnatish</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Oflayn ham ishlaydi</p>
+          </div>
+        </div>
+        <button id="closeInstallGuideBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 dark:hover:text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+          <p class="font-bold text-slate-900 dark:text-white mb-1">Android (Chrome)</p>
+          <p class="text-xs leading-relaxed">Yuqori o'ngdagi <b>⋮</b> menyuni bosing → <b>"Ilovani o'rnatish"</b> (Install app) yoki <b>"Bosh ekranga qo'shish"</b> ni tanlang.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+          <p class="font-bold text-slate-900 dark:text-white mb-1">iPhone / iPad (Safari)</p>
+          <p class="text-xs leading-relaxed">Pastdagi <b>Ulashish (Share)</b> tugmasini bosing → <b>"Bosh ekranga qo'shish"</b> (Add to Home Screen) → <b>"Qo'shish"</b>.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+          <p class="font-bold text-slate-900 dark:text-white mb-1">Noutbuk (Windows / macOS, Chrome yoki Edge)</p>
+          <p class="text-xs leading-relaxed">Manzil satrining o'ng chetidagi <b>o'rnatish (kompyuter/plyus)</b> belgisini bosing — ilova alohida oynada ochiladi.</p>
+        </div>
+      </div>
+
+      <button id="installGuideOkBtn" type="button" class="mt-5 w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition">
+        Tushunarli
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <script>
+    // =========================================================================
+    // Constants & Configuration
+    // =========================================================================
+    const STORAGE_KEY_TX = 'sarfxarajat_transactions_v1';
+    const STORAGE_KEY_BUDGET = 'sarfxarajat_budget_v1';
+    const STORAGE_KEY_THEME = 'sarfxarajat_theme_v1';
+
+    const UZ_MONTHS = [
+      'Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun',
+      'Iyul', 'Avgust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'
+    ];
+
+    const EXPENSE_CATEGORIES = [
+      { name: 'Oziq-ovqat', icon: '🛒', color: '#3b82f6' },
+      { name: 'Transport', icon: '🚕', color: '#f59e0b' },
+      { name: 'Kommunal', icon: '💡', color: '#06b6d4' },
+      { name: 'Kafe va restoran', icon: '☕', color: '#ec4899' },
+      { name: 'Kiyim-kechak', icon: '👕', color: '#8b5cf6' },
+      { name: "Sog'liq", icon: '💊', color: '#10b981' },
+      { name: "Ta'lim", icon: '📚', color: '#6366f1' },
+      { name: 'Texnika', icon: '📱', color: '#14b8a6' },
+      { name: "O'yin-kulgi", icon: '🎮', color: '#f97316' },
+      { name: 'Boshqa', icon: '📦', color: '#64748b' }
+    ];
+
+    const INCOME_CATEGORIES = [
+      { name: 'Ish haqi', icon: '💼', color: '#10b981' },
+      { name: 'Frilans / Buyurtma', icon: '💻', color: '#3b82f6' },
+      { name: 'Biznes / Savdo', icon: '📈', color: '#8b5cf6' },
+      { name: 'Keshbek', icon: '🎁', color: '#f59e0b' },
+      { name: "Sovg'a", icon: '🎉', color: '#ec4899' },
+      { name: 'Boshqa', icon: '💰', color: '#64748b' }
+    ];
+
+    // =========================================================================
+    // Application State
+    // =========================================================================
+    let transactions = [];
+    let monthlyBudget = 0;
+    let currentType = 'expense';
+    let editingId = null;
+    let deferredInstallPrompt = null;
+    let selectedYear = new Date().getFullYear();
+    let selectedMonth = new Date().getMonth(); // 0..11
+
+    // =========================================================================
+    // Helper Functions
+    // =========================================================================
+    function formatMoney(amount, includeCurrency = true) {
+      const num = Math.round(Number(amount) || 0);
+      const formatted = num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return includeCurrency ? `${formatted} so'm` : formatted;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getCategoryMeta(type, name) {
+      const list = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+      return list.find(c => c.name === name) || { name, icon: '📌', color: '#64748b' };
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDateUZ(isoStr) {
+      if (!isoStr) return '';
+      const parts = isoStr.split('-');
+      if (parts.length !== 3) return isoStr;
+      const year = parts[0];
+      const monthIdx = parseInt(parts[1], 10) - 1;
+      const day = parseInt(parts[2], 10);
+      return `${day} ${UZ_MONTHS[monthIdx] || ''} ${year}`;
+    }
+
+    function showToast(message, variant = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
+      };
+      toast.className = `${colors[variant] || colors.info} pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold flex items-center gap-2 animate-fade-in`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2800);
+    }
+
+    function isStandaloneMode() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function updateNetworkBadge() {
+      const badge = document.getElementById('offlineBadge');
+      if (!badge) return;
+      badge.classList.toggle('hidden', navigator.onLine);
+    }
+
+    // =========================================================================
+    // Storage Load & Save
+    // =========================================================================
+    function loadState() {
+      try {
+        const rawTx = localStorage.getItem(STORAGE_KEY_TX);
+        transactions = rawTx ? JSON.parse(rawTx) : [];
+        if (!Array.isArray(transactions)) transactions = [];
+      } catch (e) {
+        transactions = [];
+      }
+
+      try {
+        const rawBudget = localStorage.getItem(STORAGE_KEY_BUDGET);
+        monthlyBudget = rawBudget ? Number(rawBudget) : 0;
+        if (isNaN(monthlyBudget) || monthlyBudget < 0) monthlyBudget = 0;
+      } catch (e) {
+        monthlyBudget = 0;
+      }
+
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+      updateThemeIcons();
+    }
+
+    function saveTransactions() {
+      try {
+        localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
+      } catch (e) {
+        showToast("Saqlashda xatolik yuz berdi", 'error');
+      }
+    }
+
+    function saveBudget() {
+      try {
+        localStorage.setItem(STORAGE_KEY_BUDGET, String(monthlyBudget));
+      } catch (e) {
+        showToast("Limitni saqlashda xatolik", 'error');
+      }
+    }
+
+    function updateThemeIcons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
+      document.getElementById('moonIcon').classList.toggle('hidden', isDark);
+      const themeMeta = document.getElementById('themeColorMeta');
+      if (themeMeta) {
+        themeMeta.setAttribute('content', isDark ? '#0f172a' : '#2563eb');
+      }
+    }
+
+    // =========================================================================
+    // Form & Filter Category Selectors
+    // =========================================================================
+    function populateFormCategories(selectedValue) {
+      const select = document.getElementById('categorySelect');
+      const list = currentType === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+      select.innerHTML = list
+        .map(c => `<option value="${escapeHtml(c.name)}">${c.icon} ${escapeHtml(c.name)}</option>`)
+        .join('');
+      if (selectedValue && list.some(c => c.name === selectedValue)) {
+        select.value = selectedValue;
+      }
+    }
+
+    function populateFilterCategories() {
+      const select = document.getElementById('filterCategorySelect');
+      const prevVal = select.value;
+      const allNames = Array.from(new Set([
+        ...EXPENSE_CATEGORIES.map(c => c.name),
+        ...INCOME_CATEGORIES.map(c => c.name)
+      ]));
+      select.innerHTML = `<option value="all">Barcha kategoriyalar</option>` +
+        allNames.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+      if (allNames.includes(prevVal) || prevVal === 'all') {
+        select.value = prevVal;
+      }
+    }
+
+    function setFormType(type, selectedCategory) {
+      currentType = type;
+      const expBtn = document.getElementById('typeExpenseBtn');
+      const incBtn = document.getElementById('typeIncomeBtn');
+
+      if (type === 'expense') {
+        expBtn.className = 'py-2.5 px-3 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-sm';
+        incBtn.className = 'py-2.5 px-3 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200';
+      } else {
+        incBtn.className = 'py-2.5 px-3 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm';
+        expBtn.className = 'py-2.5 px-3 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200';
+      }
+      populateFormCategories(selectedCategory);
+    }
+
+    function resetFormMode() {
+      editingId = null;
+      document.getElementById('formHeading').textContent = "Yangi yozuv qo'shish";
+      document.getElementById('submitBtnText').textContent = "Qo'shish";
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      document.getElementById('submitIcon').innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />`;
+      document.getElementById('amountInput').value = '';
+      document.getElementById('noteInput').value = '';
+      document.getElementById('dateInput').value = getTodayISO();
+    }
+
+    function startEditTransaction(id) {
+      const tx = transactions.find(t => t.id === id);
+      if (!tx) return;
+
+      editingId = tx.id;
+      setFormType(tx.type, tx.category);
+      document.getElementById('amountInput').value = tx.amount;
+      document.getElementById('dateInput').value = tx.date || getTodayISO();
+      document.getElementById('noteInput').value = tx.note || '';
+
+      document.getElementById('formHeading').textContent = "Yozuvni tahrirlash";
+      document.getElementById('submitBtnText').textContent = "Saqlash";
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      document.getElementById('submitIcon').innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />`;
+
+      document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('amountInput').focus();
+    }
+
+    // =========================================================================
+    // Filtering Helpers
+    // =========================================================================
+    function getMonthTransactions() {
+      const monthStr = `${selectedYear}-${String(selectedMonth + 1).padStart(2, '0')}`;
+      return transactions.filter(t => typeof t.date === 'string' && t.date.startsWith(monthStr));
+    }
+
+    // =========================================================================
+    // Rendering
+    // =========================================================================
+    function renderAll() {
+      document.getElementById('currentMonthLabel').textContent = `${UZ_MONTHS[selectedMonth]} ${selectedYear}`;
+
+      const monthTx = getMonthTransactions();
+      let totalIncome = 0;
+      let totalExpense = 0;
+      let incomeCount = 0;
+      let expenseCount = 0;
+
+      monthTx.forEach(t => {
+        const amt = Number(t.amount) || 0;
+        if (t.type === 'income') {
+          totalIncome += amt;
+          incomeCount++;
+        } else {
+          totalExpense += amt;
+          expenseCount++;
+        }
+      });
+
+      const balance = totalIncome - totalExpense;
+
+      document.getElementById('totalIncomeEl').textContent = formatMoney(totalIncome);
+      document.getElementById('incomeCountEl').textContent = `${incomeCount} ta kirim`;
+      document.getElementById('totalExpenseEl').textContent = formatMoney(totalExpense);
+      document.getElementById('expenseCountEl').textContent = `${expenseCount} ta chiqim`;
+
+      const balanceEl = document.getElementById('balanceEl');
+      balanceEl.textContent = (balance < 0 ? '−' : '') + formatMoney(Math.abs(balance));
+
+      renderBudgetTracker(totalExpense);
+      renderAnalytics(monthTx, totalExpense);
+      renderHistoryList(monthTx);
+    }
+
+    function renderBudgetTracker(totalExpense) {
+      const usedEl = document.getElementById('budgetUsedText');
+      const limitEl = document.getElementById('budgetLimitText');
+      const badgeEl = document.getElementById('budgetPercentBadge');
+      const barEl = document.getElementById('budgetProgressBar');
+      const warningEl = document.getElementById('budgetWarningText');
+
+      usedEl.textContent = formatMoney(totalExpense);
+
+      if (!monthlyBudget || monthlyBudget <= 0) {
+        limitEl.textContent = 'Limit belgilanmagan';
+        badgeEl.textContent = '0%';
+        badgeEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        barEl.style.width = '0%';
+        barEl.className = 'h-full bg-blue-600 rounded-full transition-all duration-500';
+        warningEl.classList.add('hidden');
+        return;
+      }
+
+      const pct = Math.round((totalExpense / monthlyBudget) * 100);
+      const clampedPct = Math.min(pct, 100);
+      limitEl.textContent = `Limit: ${formatMoney(monthlyBudget)}`;
+      badgeEl.textContent = `${pct}%`;
+      barEl.style.width = `${clampedPct}%`;
+
+      if (pct >= 100) {
+        barEl.className = 'h-full bg-rose-600 rounded-full transition-all duration-500';
+        badgeEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300';
+        warningEl.textContent = `Diqqat! Limitdan ${formatMoney(totalExpense - monthlyBudget)} oshib ketdingiz.`;
+        warningEl.className = 'text-xs mt-2.5 font-semibold text-rose-600 dark:text-rose-400';
+      } else if (pct >= 80) {
+        barEl.className = 'h-full bg-amber-500 rounded-full transition-all duration-500';
+        badgeEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300';
+        warningEl.textContent = `Ogohlantirish: Limit tugashiga ${formatMoney(monthlyBudget - totalExpense)} qoldi.`;
+        warningEl.className = 'text-xs mt-2.5 font-semibold text-amber-600 dark:text-amber-400';
+      } else {
+        barEl.className = 'h-full bg-emerald-500 rounded-full transition-all duration-500';
+        badgeEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300';
+        warningEl.textContent = `Yana ${formatMoney(monthlyBudget - totalExpense)} sarflashingiz mumkin.`;
+        warningEl.className = 'text-xs mt-2.5 font-medium text-emerald-600 dark:text-emerald-400';
+      }
+      warningEl.classList.remove('hidden');
+    }
+
+    function renderAnalytics(monthTx, totalExpense) {
+      const svg = document.getElementById('donutChart');
+      const barsEl = document.getElementById('categoryBarsEl');
+      const donutTotalEl = document.getElementById('donutTotalEl');
+
+      donutTotalEl.textContent = formatMoney(totalExpense);
+
+      const expenses = monthTx.filter(t => t.type === 'expense');
+      const grouped = {};
+      expenses.forEach(t => {
+        grouped[t.category] = (grouped[t.category] || 0) + (Number(t.amount) || 0);
+      });
+
+      const entries = Object.entries(grouped).sort((a, b) => b[1] - a[1]);
+
+      const cx = 90, cy = 90, r = 68;
+      const circumference = 2 * Math.PI * r;
+
+      if (entries.length === 0 || totalExpense <= 0) {
+        svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="currentColor" stroke-width="22" class="text-slate-100 dark:text-slate-800" />`;
+        barsEl.innerHTML = `
+          <div class="text-center py-8 px-4">
+            <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Bu oyda hali xarajatlar yo'q</p>
+            <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Xarajat qo'shsangiz, grafik shu yerda ko'rinadi.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Draw SVG donut segments
+      let cumulativeOffset = 0;
+      let circlesHTML = '';
+      entries.forEach(([catName, amt]) => {
+        const meta = getCategoryMeta('expense', catName);
+        const fraction = amt / totalExpense;
+        const dashLength = fraction * circumference;
+        circlesHTML += `
+          <circle cx="${cx}" cy="${cy}" r="${r}"
+            fill="none"
+            stroke="${meta.color}"
+            stroke-width="22"
+            stroke-dasharray="${dashLength} ${circumference - dashLength}"
+            stroke-dashoffset="-${cumulativeOffset}"
+            class="transition-all duration-500"
+          />
+        `;
+        cumulativeOffset += dashLength;
+      });
+      svg.innerHTML = circlesHTML;
+
+      // Render horizontal bars
+      barsEl.innerHTML = entries.map(([catName, amt]) => {
+        const meta = getCategoryMeta('expense', catName);
+        const pct = Math.round((amt / totalExpense) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs sm:text-sm gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-base leading-none">${meta.icon}</span>
+                <span class="font-semibold text-slate-700 dark:text-slate-200 truncate">${escapeHtml(catName)}</span>
+                <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500">${pct}%</span>
+              </div>
+              <span class="font-bold text-slate-900 dark:text-white shrink-0">${formatMoney(amt)}</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background-color: ${meta.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderHistoryList(monthTx) {
+      const listEl = document.getElementById('transactionsListEl');
+      const badgeEl = document.getElementById('filteredCountBadge');
+
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filterType = document.getElementById('filterTypeSelect').value;
+      const filterCat = document.getElementById('filterCategorySelect').value;
+
+      let filtered = monthTx.filter(t => {
+        if (filterType !== 'all' && t.type !== filterType) return false;
+        if (filterCat !== 'all' && t.category !== filterCat) return false;
+        if (search) {
+          const hay = `${t.category} ${t.note || ''}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      // Sort by date descending, then by createdAt descending
+      filtered.sort((a, b) => {
+        if (b.date !== a.date) return b.date.localeCompare(a.date);
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      badgeEl.textContent = `${filtered.length} ta yozuv`;
+
+      if (filtered.length === 0) {
+        const isEntireMonthEmpty = monthTx.length === 0;
+        listEl.innerHTML = `
+          <div class="text-center py-10 px-4 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+            <div class="text-3xl mb-2">📭</div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200">
+              ${isEntireMonthEmpty ? "Bu oyda hali yozuvlar yo'q" : "Qidiruv bo'yicha hech narsa topilmadi"}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 mb-4">
+              ${isEntireMonthEmpty ? "Chap tomondagi forma orqali daromad yoki xarajat qo'shing, yoki namuna ma'lumotlarni yuklab ko'ring." : "Filtrlarni tozalab qayta urinib ko'ring."}
+            </p>
+            ${isEntireMonthEmpty ? `
+              <button type="button" id="loadSampleBtn" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-500/20 transition active:scale-95">
+                Namuna qo'shish
+              </button>
+            ` : ''}
+          </div>
+        `;
+        const sampleBtn = document.getElementById('loadSampleBtn');
+        if (sampleBtn) sampleBtn.addEventListener('click', loadSampleData);
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(t => {
+        const meta = getCategoryMeta(t.type, t.category);
+        const isIncome = t.type === 'income';
+        const amountClass = isIncome
+          ? 'text-emerald-600 dark:text-emerald-400'
+          : 'text-rose-600 dark:text-rose-400';
+        const sign = isIncome ? '+' : '−';
+        const safeNote = escapeHtml(t.note || '');
+        const safeCategory = escapeHtml(t.category || '');
+        const safeId = escapeHtml(t.id);
+
+        return `
+          <div class="group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3 p-3.5 rounded-2xl bg-slate-50/80 hover:bg-slate-100 dark:bg-slate-800/50 dark:hover:bg-slate-800 border border-slate-100 dark:border-slate-800/80 transition animate-fade-in">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shrink-0" style="background-color: ${meta.color}1a;">
+                ${meta.icon}
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-bold text-slate-900 dark:text-white truncate">
+                  ${safeNote ? safeNote : safeCategory}
+                </p>
+                <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex-wrap">
+                  <span class="font-medium">${safeCategory}</span>
+                  <span>•</span>
+                  <span class="whitespace-nowrap">${formatDateUZ(t.date)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-2 pl-14 sm:pl-0 shrink-0">
+              <span class="text-sm sm:text-base font-extrabold ${amountClass} whitespace-nowrap">
+                ${sign}${formatMoney(t.amount)}
+              </span>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-edit-id="${safeId}" title="Tahrirlash"
+                  class="p-2 rounded-xl text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-500/15 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+                  </svg>
+                </button>
+                <button type="button" data-delete-id="${safeId}" title="O'chirish"
+                  class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/15 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Attach edit & delete listeners
+      listEl.querySelectorAll('[data-edit-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          startEditTransaction(btn.getAttribute('data-edit-id'));
+        });
+      });
+
+      listEl.querySelectorAll('[data-delete-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-delete-id');
+          deleteTransaction(id);
+        });
+      });
+    }
+
+    // =========================================================================
+    // Actions
+    // =========================================================================
+    function handleTransactionSubmit(e) {
+      e.preventDefault();
+      const amountVal = parseFloat(document.getElementById('amountInput').value);
+      const category = document.getElementById('categorySelect').value;
+      const date = document.getElementById('dateInput').value || getTodayISO();
+      const note = document.getElementById('noteInput').value.trim();
+
+      if (!amountVal || amountVal <= 0) {
+        showToast("Iltimos, to'g'ri summa kiriting", 'error');
+        return;
+      }
+
+      if (editingId) {
+        const idx = transactions.findIndex(t => t.id === editingId);
+        if (idx !== -1) {
+          transactions[idx] = {
+            ...transactions[idx],
+            type: currentType,
+            amount: Math.round(amountVal),
+            category,
+            date,
+            note
+          };
+          saveTransactions();
+
+          const [y, m] = date.split('-').map(Number);
+          if (y && m) {
+            selectedYear = y;
+            selectedMonth = m - 1;
+          }
+          resetFormMode();
+          renderAll();
+          showToast("Yozuv yangilandi", 'success');
+          return;
+        }
+        resetFormMode();
+      }
+
+      const newTx = {
+        id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        type: currentType,
+        amount: Math.round(amountVal),
+        category,
+        date,
+        note,
+        createdAt: Date.now()
+      };
+
+      transactions.push(newTx);
+      saveTransactions();
+
+      // Switch view to the month of the added transaction
+      const [y, m] = newTx.date.split('-').map(Number);
+      if (y && m) {
+        selectedYear = y;
+        selectedMonth = m - 1;
+      }
+
+      document.getElementById('amountInput').value = '';
+      document.getElementById('noteInput').value = '';
+
+      renderAll();
+      showToast(currentType === 'income' ? "Daromad qo'shildi" : "Xarajat qo'shildi", 'success');
+    }
+
+    function deleteTransaction(id) {
+      if (editingId === id) {
+        resetFormMode();
+      }
+      transactions = transactions.filter(t => t.id !== id);
+      saveTransactions();
+      renderAll();
+      showToast("Yozuv o'chirildi", 'info');
+    }
+
+    function loadSampleData() {
+      const mStr = `${selectedYear}-${String(selectedMonth + 1).padStart(2, '0')}`;
+      const now = Date.now();
+      const samples = [
+        { type: 'income', amount: 4500000, category: 'Ish haqi', date: `${mStr}-01`, note: 'Oylik ish haqi' },
+        { type: 'income', amount: 1200000, category: 'Frilans / Buyurtma', date: `${mStr}-10`, note: 'Dizayn buyurtmasi' },
+        { type: 'expense', amount: 650000, category: 'Oziq-ovqat', date: `${mStr}-03`, note: 'Korzinka oylik xarid' },
+        { type: 'expense', amount: 280000, category: 'Kommunal', date: `${mStr}-05`, note: "Elektr energiya va internet" },
+        { type: 'expense', amount: 185000, category: 'Transport', date: `${mStr}-08`, note: 'Yandex Go va metro' },
+        { type: 'expense', amount: 240000, category: 'Kafe va restoran', date: `${mStr}-12`, note: "Do'stlar bilan tushlik" },
+        { type: 'expense', amount: 350000, category: "Ta'lim", date: `${mStr}-15`, note: 'Kitoblar va kurs' },
+        { type: 'expense', amount: 420000, category: 'Kiyim-kechak', date: `${mStr}-18`, note: 'Krossovka' }
+      ];
+
+      samples.forEach((s, idx) => {
+        transactions.push({
+          id: `sample_${now}_${idx}`,
+          ...s,
+          createdAt: now + idx
+        });
+      });
+
+      if (!monthlyBudget) {
+        monthlyBudget = 3000000;
+        saveBudget();
+      }
+
+      saveTransactions();
+      renderAll();
+      showToast("Namuna ma'lumotlar yuklandi!", 'success');
+    }
+
+    function exportCSV() {
+      if (transactions.length === 0) {
+        showToast("Eksport qilish uchun ma'lumot yo'q", 'info');
+        return;
+      }
+
+      const header = ['Sana', 'Tur', 'Kategoriya', "Summa (UZS)", 'Izoh'];
+      const rows = transactions
+        .slice()
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map(t => [
+          t.date,
+          t.type === 'income' ? 'Daromad' : 'Xarajat',
+          `"${(t.category || '').replace(/"/g, '""')}"`,
+          t.amount,
+          `"${(t.note || '').replace(/"/g, '""')}"`
+        ]);
+
+      // UTF-8 BOM for proper Excel display
+      const csvContent = '\uFEFF' + [header.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sarfxarajat_${getTodayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("CSV fayl yuklab olindi", 'success');
+    }
+
+    function exportJSON() {
+      const payload = {
+        app: 'Sarfxarajat',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        monthlyBudget,
+        transactions
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sarfxarajat_zaxira_${getTodayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("JSON zaxira fayli saqlandi", 'success');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          const importedTx = Array.isArray(data) ? data : data.transactions;
+          if (!Array.isArray(importedTx)) {
+            throw new Error("Noto'g'ri format");
+          }
+          transactions = importedTx;
+          if (typeof data.monthlyBudget === 'number') {
+            monthlyBudget = data.monthlyBudget;
+            saveBudget();
+          }
+          resetFormMode();
+          saveTransactions();
+          renderAll();
+          showToast("Ma'lumotlar muvaffaqiyatli tiklandi!", 'success');
+        } catch (err) {
+          showToast("JSON fayl formati noto'g'ri", 'error');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // PWA Install Prompt & Service Worker
+    // =========================================================================
+    function updateInstallButtons() {
+      const desktopBtn = document.getElementById('installAppBtn');
+      const mobileBtn = document.getElementById('installAppBtnMobile');
+      const canInstall = Boolean(deferredInstallPrompt) && !isStandaloneMode();
+
+      if (desktopBtn) {
+        desktopBtn.classList.toggle('hidden', !canInstall);
+        desktopBtn.classList.toggle('md:flex', canInstall);
+      }
+      if (mobileBtn) {
+        mobileBtn.classList.toggle('hidden', !canInstall);
+        mobileBtn.classList.toggle('flex', canInstall);
+      }
+    }
+
+    async function triggerInstallPrompt() {
+      if (!deferredInstallPrompt) {
+        openInstallGuide();
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        showToast("Ilova o'rnatilmoqda!", 'success');
+      }
+      deferredInstallPrompt = null;
+      updateInstallButtons();
+    }
+
+    function openInstallGuide() {
+      const modal = document.getElementById('installGuideModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInstallGuide() {
+      const modal = document.getElementById('installGuideModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function registerServiceWorker() {
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {
+            // Silently ignore if served from file://
+          });
+        });
+      }
+    }
+
+    // =========================================================================
+    // Event Listeners
+    // =========================================================================
+    function init() {
+      loadState();
+      populateFormCategories();
+      populateFilterCategories();
+      document.getElementById('dateInput').value = getTodayISO();
+      updateNetworkBadge();
+
+      window.addEventListener('online', updateNetworkBadge);
+      window.addEventListener('offline', updateNetworkBadge);
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallButtons();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        updateInstallButtons();
+        showToast("Sarfxarajat qurilmangizga o'rnatildi!", 'success');
+      });
+
+      document.getElementById('installAppBtn').addEventListener('click', triggerInstallPrompt);
+      document.getElementById('installAppBtnMobile').addEventListener('click', triggerInstallPrompt);
+      document.getElementById('showInstallGuideBtn').addEventListener('click', openInstallGuide);
+      document.getElementById('closeInstallGuideBtn').addEventListener('click', closeInstallGuide);
+      document.getElementById('installGuideOkBtn').addEventListener('click', closeInstallGuide);
+      document.getElementById('installGuideModal').addEventListener('click', (e) => {
+        if (e.target.id === 'installGuideModal') closeInstallGuide();
+      });
+
+      // Theme toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+        updateThemeIcons();
+      });
+
+      // Month navigation
+      document.getElementById('prevMonthBtn').addEventListener('click', () => {
+        selectedMonth--;
+        if (selectedMonth < 0) {
+          selectedMonth = 11;
+          selectedYear--;
+        }
+        renderAll();
+      });
+
+      document.getElementById('nextMonthBtn').addEventListener('click', () => {
+        selectedMonth++;
+        if (selectedMonth > 11) {
+          selectedMonth = 0;
+          selectedYear++;
+        }
+        renderAll();
+      });
+
+      // Form type toggle
+      document.getElementById('typeExpenseBtn').addEventListener('click', () => setFormType('expense'));
+      document.getElementById('typeIncomeBtn').addEventListener('click', () => setFormType('income'));
+      document.getElementById('cancelEditBtn').addEventListener('click', resetFormMode);
+
+      // Form submit
+      document.getElementById('transactionForm').addEventListener('submit', handleTransactionSubmit);
+
+      // Filters
+      document.getElementById('searchInput').addEventListener('input', () => renderHistoryList(getMonthTransactions()));
+      document.getElementById('filterTypeSelect').addEventListener('change', () => renderHistoryList(getMonthTransactions()));
+      document.getElementById('filterCategorySelect').addEventListener('change', () => renderHistoryList(getMonthTransactions()));
+
+      // Budget edit
+      const budgetForm = document.getElementById('budgetForm');
+      const budgetDisplay = document.getElementById('budgetDisplay');
+      document.getElementById('editBudgetBtn').addEventListener('click', () => {
+        budgetDisplay.classList.add('hidden');
+        budgetForm.classList.remove('hidden');
+        document.getElementById('budgetInput').value = monthlyBudget || '';
+        document.getElementById('budgetInput').focus();
+      });
+      document.getElementById('cancelBudgetBtn').addEventListener('click', () => {
+        budgetForm.classList.add('hidden');
+        budgetDisplay.classList.remove('hidden');
+      });
+      budgetForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = parseFloat(document.getElementById('budgetInput').value) || 0;
+        monthlyBudget = Math.max(0, Math.round(val));
+        saveBudget();
+        budgetForm.classList.add('hidden');
+        budgetDisplay.classList.remove('hidden');
+        renderAll();
+        showToast("Oylik limit yangilandi", 'success');
+      });
+
+      // Data portability
+      document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
+      document.getElementById('exportJsonBtn').addEventListener('click', exportJSON);
+      document.getElementById('importJsonInput').addEventListener('change', importJSON);
+
+      // Clear all modal
+      const confirmModal = document.getElementById('confirmModal');
+      document.getElementById('clearAllBtn').addEventListener('click', () => {
+        confirmModal.classList.remove('hidden');
+        confirmModal.classList.add('flex');
+      });
+      document.getElementById('cancelClearBtn').addEventListener('click', () => {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+      });
+      document.getElementById('confirmClearBtn').addEventListener('click', () => {
+        transactions = [];
+        monthlyBudget = 0;
+        resetFormMode();
+        saveTransactions();
+        saveBudget();
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+        renderAll();
+        showToast("Barcha ma'lumotlar tozalandi", 'info');
+      });
+
+      registerServiceWorker();
+      renderAll();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
